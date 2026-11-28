@@ -143,7 +143,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .search-box input::placeholder { color: var(--ink-faint); }
 .clear-search { border: 0; background: none; color: var(--ink-faint); font-size: 17px; line-height: 1; padding: 0 2px; }
 
-.filter-row { display: flex; gap: 6px; margin-top: 10px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .chip {
   padding: 4px 10px;
   font-size: 11px;
@@ -296,6 +296,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   font-family: var(--serif); font-size: 11px; letter-spacing: 2px;
   color: var(--seal); border: 1px solid #d9b9ae; padding: 1px 6px; border-radius: 2px;
 }
+.era-tabs { display: flex; gap: 4px; margin-left: auto; }
+.era-tabs button {
+  padding: 3px 8px; font-size: 10px; color: var(--ink-soft);
+  background: transparent; border: 1px solid var(--line); border-radius: 2px;
+}
+.era-tabs button.is-active { color: #fffdf6; background: var(--ink); border-color: var(--ink); }
+.era-tabs button:hover { border-color: var(--ink); }
 .range-wrap { position: relative; height: 26px; }
 .range-wrap input[type=range] {
   position: relative; z-index: 3;

@@ -1,10 +1,11 @@
-import type { Poet, Trace } from '../types'
+import type { Dynasty, Poet, Trace } from '../types'
 import { placeById } from './places'
 import { poetById, poets } from './poets'
 import { tangLateTraces } from './traces/tang-late'
 import { tangMiddleTraces } from './traces/tang-middle'
 import { tangOpenTraces } from './traces/tang-open'
 import { songTraces } from './traces/song'
+import { modernTraces } from './traces/modern'
 
 export { placeById, places } from './places'
 export { poetById, poets } from './poets'
@@ -15,6 +16,7 @@ export const traces: Trace[] = [
   ...tangMiddleTraces,
   ...tangLateTraces,
   ...songTraces,
+  ...modernTraces,
 ].sort((a, b) => a.year - b.year)
 
 export const traceById = new Map(traces.map((trace) => [trace.id, trace]))
@@ -31,6 +33,48 @@ export const PLACE_COUNT = new Set(traces.map((trace) => trace.placeId)).size
 export const POEM_COUNT = traces.reduce((sum, trace) => sum + trace.poems.length, 0)
 export const YEAR_MIN = Math.min(...traces.map((trace) => trace.year))
 export const YEAR_MAX = Math.max(...traces.map((trace) => trace.year))
+
+/** 分时代时间轴：避免将唐宋与现代压缩到同一条刻度上 */
+export interface EraRange {
+  min: number
+  max: number
+  defaultYear: number
+  label: string
+}
+
+export const ERA_RANGES: Record<Dynasty | 'all', EraRange> = {
+  唐: { min: 680, max: 820, defaultYear: 755, label: '唐' },
+  宋: { min: 960, max: 1220, defaultYear: 1082, label: '宋' },
+  现代: { min: 1880, max: 2000, defaultYear: 1936, label: '近现代' },
+  all: { min: 680, max: 2000, defaultYear: 755, label: '全时段' },
+}
+
+export const ERA_ANCHORS: Record<Dynasty | 'all', { year: number; label: string }[]> = {
+  唐: [
+    { year: 726, label: '出蜀' },
+    { year: 755, label: '安史之乱' },
+    { year: 805, label: '永贞革新' },
+  ],
+  宋: [
+    { year: 960, label: '宋立' },
+    { year: 1079, label: '乌台诗案' },
+    { year: 1127, label: '靖康之变' },
+    { year: 1161, label: '隆兴和议前' },
+  ],
+  现代: [
+    { year: 1893, label: '毛泽东生' },
+    { year: 1919, label: '五四' },
+    { year: 1927, label: '井冈山' },
+    { year: 1937, label: '抗战' },
+    { year: 1949, label: '建国' },
+    { year: 1976, label: '毛泽东卒' },
+  ],
+  all: [
+    { year: 755, label: '安史之乱' },
+    { year: 1127, label: '靖康之变' },
+    { year: 1937, label: '抗战' },
+  ],
+}
 
 /** 开发期数据自检：确保每条行迹都能找到诗人与地点 */
 if (import.meta.env.DEV) {

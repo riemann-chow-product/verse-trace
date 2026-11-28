@@ -158,6 +158,44 @@ export const poets: Poet[] = [
     bio: '洪州分宁人。治平进士，以诗文受苏轼赏识。后因修《神宗实录》被贬黔州、戎州，最终谪居宜州并卒于当地。',
     tags: ['江西诗派', '黔州', '宜州', '贬谪'],
   },
+
+  // 近现代
+  {
+    id: 'maozedong', name: '毛泽东', alias: '字润之', dynasty: '现代', birthYear: 1893, deathYear: 1976,
+    homePlaceId: 'shaoshan', color: '#b23b2e', epithet: '在行军路上写词的人',
+    bio: '湖南湘潭韶山人。青年求学长沙，此后足迹随革命行程延伸至井冈山、瑞金、遵义、延安，直至北京。诗词多写于行军、会议与重大历史转折之间，是中国古典词体在二十世纪的延续。',
+    tags: ['长征', '井冈山', '延安', '诗词'],
+  },
+  {
+    id: 'luxun', name: '鲁迅', alias: '原名周树人 · 字豫才', dynasty: '现代', birthYear: 1881, deathYear: 1936,
+    homePlaceId: 'kuaiji', color: '#3f4a5a', epithet: '以旧体诗写现代的黑暗',
+    bio: '浙江绍兴人。求学南京，留学东京、仙台，弃医从文后在北京、厦门、广州、上海任教与写作。杂文之外亦作旧体诗，诗句常被视为其心境与时代的直接注脚。',
+    tags: ['绍兴', '东京', '上海', '旧体诗'],
+  },
+  {
+    id: 'guomoruo', name: '郭沫若', alias: '原名郭开贞 · 号鼎堂', dynasty: '现代', birthYear: 1892, deathYear: 1978,
+    homePlaceId: 'jiazhou', color: '#8a5b9a', epithet: '以凤凰涅槃开场的新诗',
+    bio: '四川乐山人。留学日本期间创作《女神》，以自由体诗宣告新诗的发生。抗战时期辗转武汉、重庆，此后长期居北京，兼有诗人、学者与活动家多重身份。',
+    tags: ['女神', '新诗', '重庆', '乐山'],
+  },
+  {
+    id: 'xuzhim', name: '徐志摩', alias: '原名章垿 · 字槱森', dynasty: '现代', birthYear: 1897, deathYear: 1931,
+    homePlaceId: 'haining', color: '#6b8a9a', epithet: '把康桥写成一场告别',
+    bio: '浙江海宁硖石人。赴英美游学，剑桥康桥成为其精神原乡。回国后在北京、上海任教，参与新月社。1931年因飞机失事去世。',
+    tags: ['康桥', '新月社', '上海', '飞行'],
+  },
+  {
+    id: 'aiqing', name: '艾青', alias: '原名蒋正涵 · 号海澄', dynasty: '现代', birthYear: 1910, deathYear: 1996,
+    homePlaceId: 'jinhua', color: '#8a7a4a', epithet: '用土地与太阳写诗的人',
+    bio: '浙江金华人。早年学画，赴法国留学。回国后在上海左翼美术活动中被捕，狱中写成《大堰河——我的保姆》。抗战期间辗转武汉、延安，诗风由沉郁转向明亮。',
+    tags: ['大堰河', '土地', '延安', '巴黎'],
+  },
+  {
+    id: 'daiwangshu', name: '戴望舒', alias: '原名戴朝安 · 笔名望舒', dynasty: '现代', birthYear: 1905, deathYear: 1950,
+    homePlaceId: 'linan', color: '#7a6a8a', epithet: '在雨巷里寻找丁香的人',
+    bio: '浙江杭州人。在上海求学并开始写诗，《雨巷》使其得名"雨巷诗人"。后赴法国留学，抗战期间留在上海，作品转向沉痛的现实关怀。',
+    tags: ['雨巷', '上海', '巴黎', '现代派'],
+  },
 ]
 
 export const poetById = new Map(poets.map((poet) => [poet.id, poet]))

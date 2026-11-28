@@ -45,7 +45,7 @@ export default function ContextPanel({ trace, onClose, onSelectTrace }: Props) {
       <header className="ctx-header">
         <div className="ctx-head-row">
           <div>
-            <div className="ctx-kicker">交叉情境 · {poet.dynasty}代</div>
+            <div className="ctx-kicker">交叉情境 · {poet.dynasty === '现代' ? '近现代' : `${poet.dynasty}代`}</div>
             <h2>{poet.name}<small>{poet.alias}</small></h2>
           </div>
           <button className="ctx-close" onClick={onClose} aria-label="关闭情境面板">×</button>

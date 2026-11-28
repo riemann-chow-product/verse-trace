@@ -1,6 +1,6 @@
 /** 数据模型：地点—行迹—作品—心境 四维联动 */
 
-export type Dynasty = '唐' | '宋'
+export type Dynasty = '唐' | '宋' | '现代'
 
 export interface Place {
   id: string

@@ -60,7 +60,7 @@ export default function Sidebar({
         </div>
 
         <div className="filter-row">
-          {(['all', '唐', '宋'] as const).map((item) => (
+          {(['all', '唐', '宋', '现代'] as const).map((item) => (
             <button
               key={item}
               className={`chip ${dynasty === item ? 'is-active' : ''}`}

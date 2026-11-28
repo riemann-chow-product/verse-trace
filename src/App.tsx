@@ -5,8 +5,9 @@ import Sidebar from './components/Sidebar'
 import Timeline from './components/Timeline'
 import TopBar from './components/TopBar'
 import {
-  YEAR_MAX,
-  YEAR_MIN,
+  ERA_ANCHORS,
+  ERA_RANGES,
+  TRACE_COUNT,
   placeById,
   poetById,
   poets,
@@ -34,6 +35,10 @@ const curatedTour = [
   'liqingzhao-1127-kaifeng',
   'luyou-1172-hanzhong',
   'xinqiji-1174-jiankang',
+  'maozedong-1925-changsha',
+  'maozedong-1935-zunyi',
+  'luxun-1932-shanghai',
+  'xuzhim-1928-cambridge',
 ]
 
 export default function App() {
@@ -42,7 +47,7 @@ export default function App() {
   const [speed, setSpeed] = useState(1)
   const [selectedPoetId, setSelectedPoetId] = useState<string | null>(null)
   const [selectedTraceId, setSelectedTraceId] = useState<string | null>(null)
-  const [dynasty, setDynasty] = useState<Dynasty | 'all'>('all')
+  const [dynasty, setDynasty] = useState<Dynasty | 'all'>('唐')
   const [region, setRegion] = useState('all')
   const [search, setSearch] = useState('')
   const [showLines, setShowLines] = useState(true)
@@ -50,6 +55,17 @@ export default function App() {
   const [tour, setTour] = useState<TourState | null>(null)
   const [infoOpen, setInfoOpen] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  const eraRange = ERA_RANGES[dynasty]
+
+  const changeEra = (next: Dynasty | 'all') => {
+    setDynasty(next)
+    setYear(ERA_RANGES[next].defaultYear)
+    setSelectedPoetId(null)
+    setSelectedTraceId(null)
+    setTour(null)
+    setPlaying(false)
+  }
 
   const visiblePoetIds = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -95,10 +111,10 @@ export default function App() {
   useEffect(() => {
     if (!playing) return
     const timer = window.setInterval(() => {
-      setYear((current) => (current >= YEAR_MAX ? YEAR_MIN : current + 1))
+      setYear((current) => (current >= eraRange.max ? eraRange.min : current + 1))
     }, 720 / speed)
     return () => window.clearInterval(timer)
-  }, [playing, speed])
+  }, [playing, speed, eraRange.min, eraRange.max])
 
   useEffect(() => {
     if (!tour) return
@@ -131,12 +147,14 @@ export default function App() {
     setSelectedPoetId(id)
     setSelectedTraceId(null)
     setTour(null)
-    setDynasty('all')
+    setDynasty(id ? poetById.get(id)?.dynasty ?? 'all' : 'all')
     setRegion('all')
     setSearch('')
     if (id) {
       const list = tracesByPoet.get(id) ?? []
       if (list.length && list[0].year > year) setYear(list[0].year)
+    } else {
+      setYear(ERA_RANGES.all.defaultYear)
     }
     setSidebarOpen(false)
   }
@@ -146,6 +164,7 @@ export default function App() {
       .filter((id) => traceById.has(id))
     if (!ids.length) return
     setPlaying(false)
+    setDynasty(selectedPoetId ? poetById.get(selectedPoetId)?.dynasty ?? 'all' : 'all')
     setTour({ ids, index: 0 })
   }
 
@@ -171,7 +190,7 @@ export default function App() {
           search={search}
           onSearch={setSearch}
           dynasty={dynasty}
-          onDynasty={setDynasty}
+          onDynasty={changeEra}
           region={region}
           onRegion={setRegion}
           selectedPoetId={selectedPoetId}
@@ -233,6 +252,12 @@ export default function App() {
             }}
             speed={speed}
             onSpeed={setSpeed}
+            minYear={eraRange.min}
+            maxYear={eraRange.max}
+            era={dynasty}
+            onEra={changeEra}
+            eraLabel={eraRange.label}
+            anchors={ERA_ANCHORS[dynasty]}
           />
         </main>
       </div>
@@ -250,7 +275,7 @@ export default function App() {
               <div><span>此地</span><p>古称何地、今在何处，还有谁在同一片区域活动。</p></div>
               <div><span>此境</span><p>心境关键词，以及在此地写下的作品。</p></div>
             </div>
-            <p className="info-note">当前原型收录 26 位唐宋诗人、{tracesByPoet.size} 组行迹。年份取可考证的创作、仕宦或贬谪节点；古今地名以历史治所今址为准。数据可继续扩展至更多诗人与更细的行迹点。</p>
+            <p className="info-note">当前原型收录 {poets.length} 位诗人（唐、宋、近现代）、{TRACE_COUNT} 条行迹。年份取可考证的创作、仕宦或贬谪节点；古今地名以历史治所今址为准。数据可继续扩展至更多诗人与更细的行迹点。</p>
             <button className="info-cta" onClick={() => setInfoOpen(false)}>进入地图</button>
           </div>
         </div>
