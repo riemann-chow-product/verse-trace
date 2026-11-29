@@ -13,8 +13,8 @@
 - **Map as the main entry point** — a full-screen Leaflet map with animated trajectory lines; no separate "map tab".
 - **Era-aware timeline** — switch between Tang, Song, Ming, Modern, and All periods; drag the slider, play at 1×/2×/4×, and jump to historical anchors such as the An Lushan Rebellion, Jingkang Incident, Long March, and the fall of Ming.
 - **Four-dimensional context panel** — 此人 / 此时 / 此地 / 此境 links a stop to the poet's life, the event, the place's ancient–modern name correspondence, contemporary poets in the same region, and the works written there.
-- **Poems with vernacular translations** — 135 curated works, each with a directly displayed plain-language translation beneath the original text.
-- **Guided tour** — 34 curated stops across all eras, with pause/resume controls so you can stop and read a poem without losing your place.
+- **Poems with vernacular translations** — 140 curated works, each with a directly displayed plain-language translation beneath the original text.
+- **Guided tour** — 36 curated stops across all eras, with pause/resume controls so you can stop and read a poem without losing your place.
 - **Filtering** — search poets, filter by dynasty and region, toggle trajectory lines and place labels.
 - **No API key required** — Esri World Shaded Relief tiles with a parchment-style CSS filter replace the original CARTO tiles, which required an API key.
 
@@ -22,12 +22,12 @@
 
 | Item | Count |
 | --- | ---: |
-| Poets | 41 |
-| Trace nodes | 288 |
-| Places used by traces | 107 |
-| Poems with vernacular translations | 135 |
+| Poets | 43 |
+| Trace nodes | 301 |
+| Places used by traces | 110 |
+| Poems with vernacular translations | 140 |
 
-Covered poets include Tang and Song figures (Li Bai, Du Fu, Wang Wei, Su Shi, Li Qingzhao, Lu You, Xin Qiji, Yang Wanli, Wen Tianxiang, …), Ming figures (Gao Qi, Yu Qian, Wang Yangming, Tang Yin, Yang Shen, Xu Wei, Xia Wanchun), and modern figures (Mao Zedong, Lu Xun, Guo Moruo, Xu Zhimo, Ai Qing, Dai Wangshu). Mao Zedong's nodes include Changsha, Jinggangshan, Huichang, Zunyi, Loushanguan, Liupanshan, Minshan, Yan'an, Chongqing, Wuhan, Lushan, and a 1965 return to Jinggangshan.
+Covered poets include Tang and Song figures (Wang Bo, Li Bai, Du Fu, Wang Wei, Su Shi, Li Qingzhao, Lu You, Xin Qiji, Yang Wanli, Wen Tianxiang, …), Ming figures (Xie Jin, Gao Qi, Yu Qian, Wang Yangming, Tang Yin, Yang Shen, Xu Wei, Xia Wanchun), and modern figures (Mao Zedong, Lu Xun, Guo Moruo, Xu Zhimo, Ai Qing, Dai Wangshu). Mao Zedong's nodes include Changsha, Jinggangshan, Huichang, Zunyi, Loushanguan, Liupanshan, Minshan, Yan'an, Chongqing, Wuhan, Lushan, and a 1965 return to Jinggangshan.
 
 The dataset is curated for exploration. Historical locations are approximate, and the vernacular translations are reading aids rather than scholarly annotations.
 

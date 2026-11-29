@@ -1,7 +1,13 @@
 import type { Poet } from '../types'
 
-/** 26 位核心诗人。颜色用于地图行迹线与标记，取矿物颜料的低饱和色调。 */
+/** 核心诗人。颜色用于地图行迹线与标记，取矿物颜料的低饱和色调。 */
 export const poets: Poet[] = [
+  {
+    id: 'wangbo', name: '王勃', alias: '字子安', dynasty: '唐', birthYear: 650, deathYear: 676,
+    homePlaceId: 'longmen', color: '#b56a4a', epithet: '在滕王阁上写尽秋水长天的人',
+    bio: '绛州龙门人，隋末大儒王通之孙。六岁能文，十四岁上书右相刘祥道，十六岁科举及第，为当时最年轻的朝廷命官。后因沛王府檄鸡文被逐，漫游蜀中，南下省父，途经洪州作《滕王阁序》，归途渡海溺亡。',
+    tags: ['初唐四杰', '滕王阁', '蜀中', '交趾'],
+  },
   {
     id: 'libai', name: '李白', alias: '字太白 · 号青莲居士', dynasty: '唐', birthYear: 701, deathYear: 762,
     homePlaceId: 'mianzhou', color: '#c4482f', epithet: '一生漫游的谪仙人',
@@ -179,6 +185,12 @@ export const poets: Poet[] = [
     homePlaceId: 'gusu', color: '#4f6f8f', epithet: '明初诗坛的长江放歌者',
     bio: '苏州吴县人。元末隐居青丘，明初应召入京修《元史》，辞官归里后因文字狱被杀。诗兼采唐宋，长于歌行，《登金陵雨花台望大江》写尽江山形胜。',
     tags: ['吴中', '金陵', '明初', '歌行'],
+  },
+  {
+    id: 'xiejin', name: '解缙', alias: '字大绅 · 号春雨', dynasty: '明', birthYear: 1369, deathYear: 1415,
+    homePlaceId: 'jishui', color: '#7d6c9b', epithet: '编《永乐大典》的少年才子',
+    bio: '江西吉水人。洪武二十一年进士，少年以才名受朱元璋赏识，后因上书言事被抑。永乐初入直文渊阁，任翰林学士，总纂《永乐大典》。晚年卷入储位之争，贬谪交趾，下狱而死。',
+    tags: ['吉水', '永乐大典', '文渊阁', '才子'],
   },
   {
     id: 'yuqian', name: '于谦', alias: '字廷益 · 号肃愍', dynasty: '明', birthYear: 1398, deathYear: 1457,

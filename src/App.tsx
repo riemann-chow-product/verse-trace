@@ -23,6 +23,7 @@ interface TourState {
 }
 
 const curatedTour = [
+  'wangbo-675-nanchang',
   'libai-701-mianzhou',
   'libai-742-changan',
   'libai-759-kuiizhou',
@@ -39,6 +40,7 @@ const curatedTour = [
   'yangwanli-1187-linan',
   'wentianxiang-1279-lingdingyang',
   'wentianxiang-1281-beijing',
+  'xiejin-1408-jiankang',
   'gaoqi-1368-jiankang',
   'yuqian-1449-beijing',
   'wangyangming-1506-longchang',
