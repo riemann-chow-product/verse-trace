@@ -43,6 +43,7 @@ const curatedTour = [
   'maozedong-1935-loushanguan',
   'maozedong-1935-minshan',
   'maozedong-1936-yanan',
+  'maozedong-1965-jinggangshan',
   'luxun-1932-shanghai',
   'xuzhim-1928-cambridge',
 ]
