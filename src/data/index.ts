@@ -47,7 +47,7 @@ export interface EraRange {
 
 export const ERA_RANGES: Record<Dynasty | 'all', EraRange> = {
   唐: { min: 680, max: 820, defaultYear: 755, label: '唐' },
-  宋: { min: 960, max: 1220, defaultYear: 1082, label: '宋' },
+  宋: { min: 960, max: 1300, defaultYear: 1082, label: '宋' },
   明: { min: 1350, max: 1650, defaultYear: 1500, label: '明' },
   现代: { min: 1880, max: 2000, defaultYear: 1936, label: '近现代' },
   all: { min: 680, max: 2000, defaultYear: 755, label: '全时段' },
@@ -64,6 +64,7 @@ export const ERA_ANCHORS: Record<Dynasty | 'all', { year: number; label: string 
     { year: 1079, label: '乌台诗案' },
     { year: 1127, label: '靖康之变' },
     { year: 1161, label: '隆兴和议前' },
+    { year: 1279, label: '宋亡' },
   ],
   明: [
     { year: 1368, label: '明立' },
@@ -83,6 +84,7 @@ export const ERA_ANCHORS: Record<Dynasty | 'all', { year: number; label: string 
   all: [
     { year: 755, label: '安史之乱' },
     { year: 1127, label: '靖康之变' },
+    { year: 1279, label: '宋亡' },
     { year: 1506, label: '龙场悟道' },
     { year: 1937, label: '抗战' },
   ],

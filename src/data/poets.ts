@@ -159,6 +159,20 @@ export const poets: Poet[] = [
     tags: ['江西诗派', '黔州', '宜州', '贬谪'],
   },
 
+  {
+    id: 'yangwanli', name: '杨万里', alias: '字廷秀 · 号诚斋', dynasty: '宋', birthYear: 1127, deathYear: 1206,
+    homePlaceId: 'luling', color: '#6b7f5e', epithet: '在小池与荷花里看出新鲜的人',
+    bio: '吉州庐陵人。绍兴二十四年进士，历任赣州司户、永州零陵丞、知常州、江东转运副使等职。诗学江西派而后自成「诚斋体」，善以活泼笔法写日常景物，《小池》《晓出净慈寺送林子方》最为传诵。',
+    tags: ['庐陵', '诚斋体', '常州', '西湖'],
+  },
+
+  {
+    id: 'wentianxiang', name: '文天祥', alias: '字宋瑞 · 号文山', dynasty: '宋', birthYear: 1236, deathYear: 1283,
+    homePlaceId: 'luling', color: '#9e3f3a', epithet: '把丹心留在汗青上的人',
+    bio: '吉州庐陵人。宝祐四年状元，元军南下时起兵勤王，江西兵败后转战岭南，五坡岭被俘，押解大都途中作《过零丁洋》，狱中作《正气歌》，三年后从容就义。',
+    tags: ['庐陵', '勤王', '零丁洋', '正气歌'],
+  },
+
   // 明代
   {
     id: 'gaoqi', name: '高启', alias: '字季迪 · 号青丘子', dynasty: '明', birthYear: 1336, deathYear: 1374,
