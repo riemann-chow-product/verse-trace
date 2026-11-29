@@ -27,7 +27,6 @@ const sections = [
 ] as const
 
 function PoemCard({ item }: { item: Poem }) {
-  const [showTranslation, setShowTranslation] = useState(false)
   const translation = poemTranslations[item.title]
 
   return (
@@ -39,14 +38,8 @@ function PoemCard({ item }: { item: Poem }) {
       {item.note && <p className="poem-note">{item.note}</p>}
       {translation && (
         <div className="poem-translation">
-          <button
-            className="translation-toggle"
-            aria-expanded={showTranslation}
-            onClick={() => setShowTranslation((current) => !current)}
-          >
-            {showTranslation ? '收起白话意译' : '查看白话意译'}
-          </button>
-          {showTranslation && <p className="translation-text">{translation}</p>}
+          <span className="translation-label">白话意译</span>
+          <p className="translation-text">{translation}</p>
         </div>
       )}
     </article>
