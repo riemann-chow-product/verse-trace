@@ -19,6 +19,7 @@ import {
 interface TourState {
   ids: string[]
   index: number
+  paused: boolean
 }
 
 const curatedTour = [
@@ -122,7 +123,7 @@ export default function App() {
   }, [playing, speed, eraRange.min, eraRange.max])
 
   useEffect(() => {
-    if (!tour) return
+    if (!tour || tour.paused) return
     const trace = traceById.get(tour.ids[tour.index])
     if (trace) {
       setYear(trace.year)
@@ -135,7 +136,7 @@ export default function App() {
         setPlaying(false)
         setTour(null)
       } else {
-        setTour({ ...tour, index: tour.index + 1 })
+        setTour({ ...tour, index: tour.index + 1, paused: false })
       }
     }, 3200)
     return () => window.clearTimeout(timer)
@@ -170,7 +171,7 @@ export default function App() {
     if (!ids.length) return
     setPlaying(false)
     setDynasty(selectedPoetId ? poetById.get(selectedPoetId)?.dynasty ?? 'all' : 'all')
-    setTour({ ids, index: 0 })
+    setTour({ ids, index: 0, paused: false })
   }
 
   const tourTrace = tour ? traceById.get(tour.ids[tour.index]) : undefined
@@ -230,9 +231,18 @@ export default function App() {
           {tourTrace && (
             <div className="tour-caption">
               <div className="tour-caption-top">
-                <span>漫游中</span>
+                <span>{tour!.paused ? '已暂停' : '漫游中'}</span>
                 <span>{tour!.index + 1} / {tour!.ids.length}</span>
-                <button onClick={() => setTour(null)} aria-label="退出漫游">×</button>
+                <div className="tour-actions">
+                  <button
+                    onClick={() => setTour((current) => current ? { ...current, paused: !current.paused } : current)}
+                    aria-label={tour!.paused ? '继续漫游' : '暂停漫游'}
+                    title={tour!.paused ? '继续漫游' : '暂停漫游'}
+                  >
+                    {tour!.paused ? '继续' : '暂停'}
+                  </button>
+                  <button onClick={() => setTour(null)} aria-label="退出漫游" title="退出漫游">×</button>
+                </div>
               </div>
               <strong>{tourTrace.title}</strong>
               <small>

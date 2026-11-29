@@ -501,6 +501,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 @keyframes caption-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .tour-caption-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #cfc4ae; letter-spacing: 1px; margin-bottom: 6px; }
 .tour-caption-top button { border: 0; background: none; color: #cfc4ae; font-size: 15px; line-height: 1; }
+.tour-actions { display: flex; align-items: center; gap: 8px; }
+.tour-actions button { font-size: 10px; letter-spacing: 0; }
+.tour-actions button:last-child { font-size: 15px; line-height: 1; }
 .tour-caption strong { display: block; font-family: var(--serif); font-size: 16px; font-weight: 500; }
 .tour-caption small { display: block; margin-top: 4px; font-size: 10px; color: #bfb29a; }
 .tour-progress { height: 2px; margin-top: 10px; background: rgba(255,255,255,.16); }
