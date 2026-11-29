@@ -9,6 +9,7 @@ import { modernTraces } from './traces/modern'
 
 export { placeById, places } from './places'
 export { poetById, poets } from './poets'
+export { poemTranslations } from './translations'
 export type { Dynasty, Place, Poet, Poem, Trace } from '../types'
 
 export const traces: Trace[] = [

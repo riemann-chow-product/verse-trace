@@ -4,10 +4,12 @@ import {
   formatYear,
   nextTrace,
   placeById,
+  poemTranslations,
   poetById,
   prevTrace,
   tracesAtPlace,
   tracesByPoet,
+  type Poem,
   type Trace,
 } from '../data'
 
@@ -23,6 +25,33 @@ const sections = [
   { id: 'place', label: '此地' },
   { id: 'mood', label: '此境' },
 ] as const
+
+function PoemCard({ item }: { item: Poem }) {
+  const [showTranslation, setShowTranslation] = useState(false)
+  const translation = poemTranslations[item.title]
+
+  return (
+    <article className="poem-card">
+      <h4>{item.title}</h4>
+      <div className="poem-lines">
+        {item.lines.map((line, index) => <p key={index}>{line}</p>)}
+      </div>
+      {item.note && <p className="poem-note">{item.note}</p>}
+      {translation && (
+        <div className="poem-translation">
+          <button
+            className="translation-toggle"
+            aria-expanded={showTranslation}
+            onClick={() => setShowTranslation((current) => !current)}
+          >
+            {showTranslation ? '收起白话意译' : '查看白话意译'}
+          </button>
+          {showTranslation && <p className="translation-text">{translation}</p>}
+        </div>
+      )}
+    </article>
+  )
+}
 
 export default function ContextPanel({ trace, onClose, onSelectTrace }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -165,15 +194,7 @@ export default function ContextPanel({ trace, onClose, onSelectTrace }: Props) {
           </div>
           {trace.poems.length > 0 ? (
             <div className="poem-list">
-              {trace.poems.map((poemItem) => (
-                <article key={poemItem.title} className="poem-card">
-                  <h4>{poemItem.title}</h4>
-                  <div className="poem-lines">
-                    {poemItem.lines.map((line, index) => <p key={index}>{line}</p>)}
-                  </div>
-                  {poemItem.note && <p className="poem-note">{poemItem.note}</p>}
-                </article>
-              ))}
+              {trace.poems.map((poemItem) => <PoemCard key={poemItem.title} item={poemItem} />)}
             </div>
           ) : (
             <p className="ctx-text">此站未见可确证系年的作品，行迹本身即是注脚。</p>

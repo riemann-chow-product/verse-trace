@@ -464,6 +464,18 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .poem-card h4 { margin: 0 0 9px; font-family: var(--serif); font-size: 14px; font-weight: 600; }
 .poem-lines p { margin: 3px 0; font-family: var(--serif); font-size: 13px; line-height: 1.8; color: #3c362d; }
 .poem-note { margin: 9px 0 0; font-size: 10px; line-height: 1.6; color: var(--ink-faint); }
+.poem-translation { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.translation-toggle {
+  border: 0; background: none; padding: 0;
+  font-family: var(--serif); font-size: 10px; letter-spacing: 1px;
+  color: var(--seal);
+}
+.translation-toggle:hover { text-decoration: underline; }
+.translation-text {
+  margin: 7px 0 0; padding-left: 9px;
+  border-left: 2px solid var(--line-strong);
+  font-size: 11px; line-height: 1.85; color: var(--ink-soft);
+}
 
 .ctx-footer {
   flex: none; height: 48px;
