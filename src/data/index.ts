@@ -5,6 +5,7 @@ import { tangLateTraces } from './traces/tang-late'
 import { tangMiddleTraces } from './traces/tang-middle'
 import { tangOpenTraces } from './traces/tang-open'
 import { songTraces } from './traces/song'
+import { mingTraces } from './traces/ming'
 import { modernTraces } from './traces/modern'
 
 export { placeById, places } from './places'
@@ -17,6 +18,7 @@ export const traces: Trace[] = [
   ...tangMiddleTraces,
   ...tangLateTraces,
   ...songTraces,
+  ...mingTraces,
   ...modernTraces,
 ].sort((a, b) => a.year - b.year)
 
@@ -46,6 +48,7 @@ export interface EraRange {
 export const ERA_RANGES: Record<Dynasty | 'all', EraRange> = {
   唐: { min: 680, max: 820, defaultYear: 755, label: '唐' },
   宋: { min: 960, max: 1220, defaultYear: 1082, label: '宋' },
+  明: { min: 1350, max: 1650, defaultYear: 1500, label: '明' },
   现代: { min: 1880, max: 2000, defaultYear: 1936, label: '近现代' },
   all: { min: 680, max: 2000, defaultYear: 755, label: '全时段' },
 }
@@ -62,6 +65,12 @@ export const ERA_ANCHORS: Record<Dynasty | 'all', { year: number; label: string 
     { year: 1127, label: '靖康之变' },
     { year: 1161, label: '隆兴和议前' },
   ],
+  明: [
+    { year: 1368, label: '明立' },
+    { year: 1449, label: '土木之变' },
+    { year: 1506, label: '龙场悟道' },
+    { year: 1644, label: '明亡' },
+  ],
   现代: [
     { year: 1893, label: '毛泽东生' },
     { year: 1919, label: '五四' },
@@ -74,6 +83,7 @@ export const ERA_ANCHORS: Record<Dynasty | 'all', { year: number; label: string 
   all: [
     { year: 755, label: '安史之乱' },
     { year: 1127, label: '靖康之变' },
+    { year: 1506, label: '龙场悟道' },
     { year: 1937, label: '抗战' },
   ],
 }

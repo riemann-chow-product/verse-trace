@@ -159,6 +159,50 @@ export const poets: Poet[] = [
     tags: ['江西诗派', '黔州', '宜州', '贬谪'],
   },
 
+  // 明代
+  {
+    id: 'gaoqi', name: '高启', alias: '字季迪 · 号青丘子', dynasty: '明', birthYear: 1336, deathYear: 1374,
+    homePlaceId: 'gusu', color: '#4f6f8f', epithet: '明初诗坛的长江放歌者',
+    bio: '苏州吴县人。元末隐居青丘，明初应召入京修《元史》，辞官归里后因文字狱被杀。诗兼采唐宋，长于歌行，《登金陵雨花台望大江》写尽江山形胜。',
+    tags: ['吴中', '金陵', '明初', '歌行'],
+  },
+  {
+    id: 'yuqian', name: '于谦', alias: '字廷益 · 号肃愍', dynasty: '明', birthYear: 1398, deathYear: 1457,
+    homePlaceId: 'linan', color: '#9c6b3f', epithet: '以石灰自喻的守城者',
+    bio: '浙江钱塘人。永乐进士，历任御史、河南山西巡抚。土木之变后拥立景帝，组织北京保卫战，后来在夺门之变中遇害。《石灰吟》传诵极广。',
+    tags: ['钱塘', '北京保卫战', '石灰吟', '忠烈'],
+  },
+  {
+    id: 'wangyangming', name: '王阳明', alias: '名守仁 · 字伯安', dynasty: '明', birthYear: 1472, deathYear: 1529,
+    homePlaceId: 'kuaiji', color: '#5f7a5b', epithet: '在龙场把苦难想成心学的人',
+    bio: '浙江余姚人，居于绍兴。因上疏触怒刘瑾，贬贵州龙场驿丞，于困顿中悟出「致良知」之旨。后平定宁王之乱，兼有思想家与行者双重身份。',
+    tags: ['龙场', '心学', '致良知', '行者'],
+  },
+  {
+    id: 'tangyin', name: '唐寅', alias: '字伯虎 · 号桃花庵主', dynasty: '明', birthYear: 1470, deathYear: 1524,
+    homePlaceId: 'gusu', color: '#8c5a8a', epithet: '桃花坞里卖画换酒的人',
+    bio: '苏州吴县人。乡试第一，后因科场案被黜，遂绝意仕途，卖画为生。诗书画三绝，《桃花庵歌》以花与酒写尽狂放与自嘲。',
+    tags: ['苏州', '桃花庵', '吴门', '狂放'],
+  },
+  {
+    id: 'yangshen', name: '杨慎', alias: '字用修 · 号升庵', dynasty: '明', birthYear: 1488, deathYear: 1559,
+    homePlaceId: 'yizhou', color: '#3f6f78', epithet: '在云南写尽古今笑谈的人',
+    bio: '四川新都人，杨廷和之子。正德六年状元，因大礼议廷杖后贬云南永昌卫，谪居三十余年。博学多著，《临江仙》因《三国演义》开篇而家喻户晓。',
+    tags: ['新都', '永昌', '大礼议', '临江仙'],
+  },
+  {
+    id: 'xuwei', name: '徐渭', alias: '字文长 · 号青藤道士', dynasty: '明', birthYear: 1521, deathYear: 1593,
+    homePlaceId: 'kuaiji', color: '#7a4b4b', epithet: '把明珠闲掷野藤中的人',
+    bio: '浙江山阴人。屡试不第，曾入胡宗宪幕府参与抗倭，后因牵连下狱，晚年卖字画为生。大写意画与题画诗俱奇崛，《墨葡萄题诗》最见身世。',
+    tags: ['绍兴', '青藤', '题画诗', '狂草'],
+  },
+  {
+    id: 'xiawanchun', name: '夏完淳', alias: '字存古 · 号小隐', dynasty: '明', birthYear: 1631, deathYear: 1647,
+    homePlaceId: 'songjiang', color: '#a04a3c', epithet: '十七岁就义的少年诗人',
+    bio: '松江华亭人，夏允彝之子。明亡后随父起兵抗清，兵败被执，年仅十七岁。《别云间》一诗写尽少年诀别故乡与山河之痛。',
+    tags: ['松江', '明末', '抗清', '少年'],
+  },
+
   // 近现代
   {
     id: 'maozedong', name: '毛泽东', alias: '字润之', dynasty: '现代', birthYear: 1893, deathYear: 1976,

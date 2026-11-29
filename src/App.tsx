@@ -36,6 +36,12 @@ const curatedTour = [
   'liqingzhao-1127-kaifeng',
   'luyou-1172-hanzhong',
   'xinqiji-1174-jiankang',
+  'gaoqi-1368-jiankang',
+  'yuqian-1449-beijing',
+  'wangyangming-1506-longchang',
+  'tangyin-1505-gusu',
+  'yangshen-1559-yongchang',
+  'xiawanchun-1647-jiankang',
   'maozedong-1910-shaoshan',
   'maozedong-1925-changsha',
   'maozedong-1929-shanghang',
@@ -293,7 +299,7 @@ export default function App() {
               <div><span>此地</span><p>古称何地、今在何处，还有谁在同一片区域活动。</p></div>
               <div><span>此境</span><p>心境关键词，以及在此地写下的作品。</p></div>
             </div>
-            <p className="info-note">当前原型收录 {poets.length} 位诗人（唐、宋、近现代）、{TRACE_COUNT} 条行迹。年份取可考证的创作、仕宦或贬谪节点；古今地名以历史治所今址为准。数据可继续扩展至更多诗人与更细的行迹点。</p>
+            <p className="info-note">当前原型收录 {poets.length} 位诗人（唐、宋、明、近现代）、{TRACE_COUNT} 条行迹。年份取可考证的创作、仕宦或贬谪节点；古今地名以历史治所今址为准。数据可继续扩展至更多诗人与更细的行迹点。</p>
             <button className="info-cta" onClick={() => setInfoOpen(false)}>进入地图</button>
           </div>
         </div>

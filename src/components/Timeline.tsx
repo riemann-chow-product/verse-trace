@@ -19,6 +19,7 @@ interface Props {
 const eras: { value: Dynasty | 'all'; label: string }[] = [
   { value: '唐', label: '唐' },
   { value: '宋', label: '宋' },
+  { value: '明', label: '明' },
   { value: '现代', label: '现代' },
   { value: 'all', label: '全时段' },
 ]
