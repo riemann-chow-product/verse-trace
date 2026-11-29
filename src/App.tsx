@@ -286,7 +286,7 @@ export default function App() {
             <button className="ctx-close" onClick={() => setInfoOpen(false)} aria-label="关闭">×</button>
             <div className="seal small">诗<br />地</div>
             <h2>这不是一份诗词目录</h2>
-            <p className="info-lead">诗词写在具体的地点、具体的旅途、具体的人生阶段里。诗词地志把地图作为入口，让你沿着行迹重新进入作品发生的现场。</p>
+            <p className="info-lead">诗词写在具体的地点、具体的旅途、具体的人生阶段里。诗迹把地图作为入口，让你沿着行迹重新进入作品发生的现场。</p>
             <div className="info-grid">
               <div><span>此人</span><p>谁在这里？他的身份、经历与一生行迹。</p></div>
               <div><span>此时</span><p>哪一年？此前发生了什么，此后又去向何处。</p></div>

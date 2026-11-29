@@ -29,10 +29,10 @@ export default function TopBar({
     <header className="topbar">
       <div className="brand-block">
         <button className="mobile-menu" onClick={onToggleSidebar} aria-label="展开诗人列表">☰</button>
-        <div className="seal">诗<br />地</div>
+        <div className="seal">诗<br />迹</div>
         <div className="brand-text">
-          <h1>诗词地志</h1>
-          <p>以时空漫游，替代列表浏览</p>
+          <h1>诗迹</h1>
+          <p>时空漫游</p>
         </div>
       </div>
 
