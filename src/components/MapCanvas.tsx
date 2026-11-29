@@ -144,7 +144,8 @@ export default function MapCanvas({
         title: `${place.name}｜${place.modern}｜${list.length} 条行迹`,
       })
       marker.on('click', () => {
-        const preferred = list.find((trace) => trace.id === selectedTraceId) ?? list[list.length - 1]
+        const ordered = [...list].sort((a, b) => a.year - b.year)
+        const preferred = ordered.find((trace) => trace.id === selectedTraceId) ?? ordered[ordered.length - 1]
         onSelectRef.current(preferred.id)
       })
       marker.addTo(layers.points)
