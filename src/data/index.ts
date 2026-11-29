@@ -65,6 +65,7 @@ export const ERA_ANCHORS: Record<Dynasty | 'all', { year: number; label: string 
     { year: 1893, label: '毛泽东生' },
     { year: 1919, label: '五四' },
     { year: 1927, label: '井冈山' },
+    { year: 1934, label: '长征' },
     { year: 1937, label: '抗战' },
     { year: 1949, label: '建国' },
     { year: 1976, label: '毛泽东卒' },
